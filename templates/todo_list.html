@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>TODO List</h1>
+    <a href="{% url 'todo_create' %}">Create New TODO</a>
+    <ul>
+        {% for todo in todos %}
+            <li>
+                {{ todo.title }} - {{ todo.due_date }}
+                <a href="{% url 'todo_update' todo.pk %}">Edit</a>
+                <a href="{% url 'todo_delete' todo.pk %}">Delete</a>
+            </li>
+        {% empty %}
+            <li>No to-do items found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
