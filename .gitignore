@@ -19,3 +19,14 @@ build
 # IDEs
 .vscode
 .idea
+
+# Python (Merged from remote)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+
+# Database
+db.sqlite3
