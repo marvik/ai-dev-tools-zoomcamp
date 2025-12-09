@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: Coding Interview Platform API
+  description: API for executing code and managing interview sessions.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local server
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      description: Returns the status of the server.
+      responses:
+        '200':
+          description: Server is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/execute:
+    post:
+      summary: Execute code
+      description: Executes code in a specified language using Piston API.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                language:
+                  type: string
+                  example: javascript
+                version:
+                  type: string
+                  example: 18.15.0
+                files:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      content:
+                        type: string
+                        example: console.log("Hello World");
+      responses:
+        '200':
+          description: Execution result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  run:
+                    type: object
+                    properties:
+                      stdout:
+                        type: string
+                      stderr:
+                        type: string
+                      output:
+                        type: string
+        '500':
+          description: Execution failed
